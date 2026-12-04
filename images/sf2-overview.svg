@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 676" width="780" height="676" font-family="sans-serif" font-size="12">
+  <rect width="780" height="676" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">SoundFont 2 ファイルの全体像 (RIFF のチャンクの木)</text>
+  <text x="20" y="46" fill="#666" font-size="11">整数はリトルエンディアン。下の大きさは同梱の emuaps_8mb.sf2 (7,604,214 バイト) のもの</text>
+
+  <text x="20" y="72" font-weight="bold" fill="#333">チャンクの形</text>
+  <g stroke="#333">
+    <rect x="20"  y="80" width="90"  height="36" fill="#cfe3ff"/>
+    <rect x="110" y="80" width="110" height="36" fill="#fff6cc"/>
+    <rect x="220" y="80" width="330" height="36" fill="#eeeeee"/>
+    <rect x="550" y="80" width="90"  height="36" fill="#fafafa" stroke-dasharray="4 3"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="65"  y="103">ID (4 文字)</text>
+    <text x="165" y="103">大きさ (u32)</text>
+    <text x="385" y="103">中身 (「大きさ」バイト)</text>
+    <text x="595" y="103" font-size="11">詰め物 (0/1)</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle">
+    <text x="20" y="130">0</text><text x="110" y="130">4</text><text x="220" y="130">8</text><text x="550" y="130">8 + 大きさ</text>
+  </g>
+  <g stroke="#333">
+    <rect x="20"  y="144" width="90"  height="36" fill="#cfe3ff"/>
+    <rect x="110" y="144" width="110" height="36" fill="#fff6cc"/>
+    <rect x="220" y="144" width="100" height="36" fill="#e2f2ff"/>
+    <rect x="320" y="144" width="320" height="36" fill="#eeeeee"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="65"  y="167" font-family="monospace">RIFF / LIST</text>
+    <text x="165" y="167">大きさ (u32)</text>
+    <text x="270" y="167">種類 (4 文字)</text>
+    <text x="480" y="167">サブチャンクの列 (上の形が並ぶ)</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle">
+    <text x="20" y="194">0</text><text x="110" y="194">4</text><text x="220" y="194">8</text><text x="320" y="194">12</text>
+  </g>
+  <text x="20" y="216" fill="#333">大きさは先頭の 8 バイトを含まない。大きさが奇数なら、後ろに大きさに含まれない詰め物が 1 バイト入る</text>
+
+  <rect x="20" y="234" width="740" height="378" fill="#f7f7f7" stroke="#333"/>
+  <text x="32" y="256" font-weight="bold" fill="#222" font-family="monospace">RIFF 'sfbk'</text>
+  <text x="748" y="256" fill="#666" font-size="11" text-anchor="end">大きさ 7,604,206</text>
+
+  <rect x="32" y="268" width="236" height="332" fill="#fff" stroke="#333"/>
+  <text x="44" y="288" font-weight="bold" fill="#222"><tspan font-family="monospace">LIST 'INFO'</tspan>  文字情報</text>
+  <g stroke="#999" fill="#fffbe6">
+    <rect x="44" y="298" width="212" height="20"/><rect x="44" y="322" width="212" height="20"/>
+    <rect x="44" y="346" width="212" height="20"/><rect x="44" y="370" width="212" height="20"/>
+    <rect x="44" y="394" width="212" height="20"/><rect x="44" y="418" width="212" height="20"/>
+    <rect x="44" y="442" width="212" height="20"/><rect x="44" y="466" width="212" height="20"/>
+    <rect x="44" y="490" width="212" height="20"/><rect x="44" y="514" width="212" height="20"/>
+    <rect x="44" y="538" width="212" height="20"/>
+  </g>
+  <g fill="#222" font-size="11">
+    <text x="52" y="312"><tspan font-family="monospace">ifil</tspan>  版 (u16 × 2)  必須</text>
+    <text x="52" y="336"><tspan font-family="monospace">isng</tspan>  対象の音源  必須</text>
+    <text x="52" y="360"><tspan font-family="monospace">INAM</tspan>  バンクの名前  必須</text>
+    <text x="52" y="384"><tspan font-family="monospace">irom</tspan>  ROM の名前</text>
+    <text x="52" y="408"><tspan font-family="monospace">iver</tspan>  ROM の版 (u16 × 2)</text>
+    <text x="52" y="432"><tspan font-family="monospace">ICRD</tspan>  作成日</text>
+    <text x="52" y="456"><tspan font-family="monospace">IENG</tspan>  作者</text>
+    <text x="52" y="480"><tspan font-family="monospace">IPRD</tspan>  製品</text>
+    <text x="52" y="504"><tspan font-family="monospace">ICOP</tspan>  著作権</text>
+    <text x="52" y="528"><tspan font-family="monospace">ICMT</tspan>  コメント</text>
+    <text x="52" y="552"><tspan font-family="monospace">ISFT</tspan>  作ったツール</text>
+  </g>
+  <text x="44" y="578" fill="#666" font-size="11">文字列は NUL で終わり、偶数長</text>
+  <text x="44" y="594" fill="#666" font-size="11">emuaps: 168 バイト、7 チャンク</text>
+
+  <rect x="280" y="268" width="200" height="332" fill="#fff" stroke="#333"/>
+  <text x="292" y="288" font-weight="bold" fill="#222"><tspan font-family="monospace">LIST 'sdta'</tspan>  波形</text>
+  <g stroke="#999">
+    <rect x="292" y="298" width="176" height="56" fill="#e2f2ff"/>
+    <rect x="292" y="362" width="176" height="56" fill="#fafafa" stroke-dasharray="4 3"/>
+  </g>
+  <g fill="#222" font-size="11">
+    <text x="300" y="316" font-family="monospace" font-weight="bold">smpl</text>
+    <text x="300" y="332">16 ビット符号付きの PCM</text>
+    <text x="300" y="347">全サンプルを 1 本につなげる</text>
+    <text x="300" y="380"><tspan font-family="monospace" font-weight="bold">sm24</tspan> (2.04 から、無くてよい)</text>
+    <text x="300" y="396">各サンプルの下位 8 ビット</text>
+    <text x="300" y="411">(1 サンプル 1 バイト)</text>
+  </g>
+  <text x="292" y="562" fill="#666" font-size="11">emuaps: smpl 7,387,924 バイト</text>
+  <text x="292" y="578" fill="#666" font-size="11">= 3,693,962 サンプル</text>
+  <text x="292" y="594" fill="#666" font-size="11">sm24 なし</text>
+
+  <rect x="492" y="268" width="256" height="332" fill="#fff" stroke="#333"/>
+  <text x="504" y="288" font-weight="bold" fill="#222"><tspan font-family="monospace">LIST 'pdta'</tspan>  音色の組み立て</text>
+  <text x="736" y="288" fill="#666" font-size="10" text-anchor="end">1 件の大きさ</text>
+  <g stroke="#999">
+    <rect x="504" y="298" width="232" height="20" fill="#cfe3ff"/><rect x="504" y="322" width="232" height="20" fill="#cfe3ff"/>
+    <rect x="504" y="346" width="232" height="20" fill="#cfe3ff"/><rect x="504" y="370" width="232" height="20" fill="#cfe3ff"/>
+    <rect x="504" y="394" width="232" height="20" fill="#ffe2e2"/><rect x="504" y="418" width="232" height="20" fill="#ffe2e2"/>
+    <rect x="504" y="442" width="232" height="20" fill="#ffe2e2"/><rect x="504" y="466" width="232" height="20" fill="#ffe2e2"/>
+    <rect x="504" y="490" width="232" height="20" fill="#eadcff"/>
+  </g>
+  <g fill="#222" font-size="11">
+    <text x="512" y="312"><tspan font-family="monospace">phdr</tspan>  プリセット</text>
+    <text x="512" y="336"><tspan font-family="monospace">pbag</tspan>  プリセットのゾーン</text>
+    <text x="512" y="360"><tspan font-family="monospace">pmod</tspan>  モジュレータ</text>
+    <text x="512" y="384"><tspan font-family="monospace">pgen</tspan>  ジェネレータ</text>
+    <text x="512" y="408"><tspan font-family="monospace">inst</tspan>  インストゥルメント</text>
+    <text x="512" y="432"><tspan font-family="monospace">ibag</tspan>  インストゥルメントのゾーン</text>
+    <text x="512" y="456"><tspan font-family="monospace">imod</tspan>  モジュレータ</text>
+    <text x="512" y="480"><tspan font-family="monospace">igen</tspan>  ジェネレータ</text>
+    <text x="512" y="504"><tspan font-family="monospace">shdr</tspan>  サンプルの見出し</text>
+  </g>
+  <g fill="#222" font-size="11" text-anchor="end" font-family="monospace">
+    <text x="730" y="312">38</text><text x="730" y="336">4</text><text x="730" y="360">10</text><text x="730" y="384">4</text>
+    <text x="730" y="408">22</text><text x="730" y="432">4</text><text x="730" y="456">10</text><text x="730" y="480">4</text>
+    <text x="730" y="504">46</text>
+  </g>
+  <text x="504" y="530" fill="#333" font-size="11">青: プリセットの層、赤: インストゥルメントの層</text>
+  <text x="504" y="546" fill="#333" font-size="11">どれも固定長のレコードの配列で、最後は終端</text>
+  <text x="504" y="562" fill="#666" font-size="11">emuaps: 216,074 バイト</text>
+  <text x="504" y="578" fill="#666" font-size="11">phdr 137 件 … igen 34,984 件、shdr 527 件</text>
+  <text x="504" y="594" fill="#666" font-size="11">(件数は終端の 1 件を含む)</text>
+
+  <text x="20" y="636" fill="#333">3 つの LIST の順番と、pdta の 9 チャンクの順番は仕様で決まっている (図の順)</text>
+  <text x="20" y="656" fill="#333">sf2.js は順番を問わず ID で探す。同じ ID が 2 つ以上あれば最初のものを使い、警告を出す</text>
+</svg>

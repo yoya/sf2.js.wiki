@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 740" width="780" height="740" font-family="sans-serif" font-size="12">
+  <rect width="780" height="740" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">pdta のレコードのバイト配置</text>
+  <text x="20" y="46" fill="#666" font-size="11">名前 (20 バイト) は縮めて描く。ほかは 1 バイト = 24 ピクセル。数字はレコードの先頭からの位置。整数はリトルエンディアン</text>
+  <rect x="20" y="58" width="14" height="14" fill="#cfe3ff" stroke="#333"/><text x="40" y="70" fill="#333" font-size="11">名前 (20 バイト、NUL まで)</text>
+  <rect x="210" y="58" width="14" height="14" fill="#fff6cc" stroke="#333"/><text x="230" y="70" fill="#333" font-size="11">u16</text>
+  <rect x="290" y="58" width="14" height="14" fill="#ffe2e2" stroke="#333"/><text x="310" y="70" fill="#333" font-size="11">s16</text>
+  <rect x="370" y="58" width="14" height="14" fill="#eadcff" stroke="#333"/><text x="390" y="70" fill="#333" font-size="11">u32</text>
+  <rect x="450" y="58" width="14" height="14" fill="#d8f5d8" stroke="#333"/><text x="470" y="70" fill="#333" font-size="11">u8 / s8</text>
+  <text x="20" y="100" font-weight="bold" fill="#222">phdr (38 バイト): プリセット。最後のレコードは終端の EOP</text>
+  <rect x="20" y="108" width="100" height="40" fill="#cfe3ff" stroke="#333"/>
+  <text x="70" y="126" text-anchor="middle" fill="#222">name</text>
+  <text x="70" y="141" text-anchor="middle" fill="#666" font-size="10">20 バイト</text>
+  <rect x="120" y="108" width="48" height="40" fill="#fff6cc" stroke="#333"/>
+  <text x="144" y="126" text-anchor="middle" fill="#222">preset</text>
+  <text x="144" y="141" text-anchor="middle" fill="#666" font-size="10">u16</text>
+  <rect x="168" y="108" width="48" height="40" fill="#fff6cc" stroke="#333"/>
+  <text x="192" y="126" text-anchor="middle" fill="#222">bank</text>
+  <text x="192" y="141" text-anchor="middle" fill="#666" font-size="10">u16</text>
+  <rect x="216" y="108" width="48" height="40" fill="#fff6cc" stroke="#333"/>
+  <text x="240" y="126" text-anchor="middle" fill="#222" font-size="9">bagIndex</text>
+  <text x="240" y="141" text-anchor="middle" fill="#666" font-size="10">u16</text>
+  <rect x="264" y="108" width="96" height="40" fill="#eadcff" stroke="#333"/>
+  <text x="312" y="126" text-anchor="middle" fill="#222">library</text>
+  <text x="312" y="141" text-anchor="middle" fill="#666" font-size="10">u32</text>
+  <rect x="360" y="108" width="96" height="40" fill="#eadcff" stroke="#333"/>
+  <text x="408" y="126" text-anchor="middle" fill="#222">genre</text>
+  <text x="408" y="141" text-anchor="middle" fill="#666" font-size="10">u32</text>
+  <rect x="456" y="108" width="96" height="40" fill="#eadcff" stroke="#333"/>
+  <text x="504" y="126" text-anchor="middle" fill="#222">morphology</text>
+  <text x="504" y="141" text-anchor="middle" fill="#666" font-size="10">u32</text>
+  <g fill="#666" font-size="10" text-anchor="middle"><text x="20" y="162">0</text><text x="120" y="162">20</text><text x="168" y="162">22</text><text x="216" y="162">24</text><text x="264" y="162">26</text><text x="360" y="162">30</text><text x="456" y="162">34</text><text x="552" y="162">38</text></g>
+  <text x="568" y="126" fill="#333" font-size="11">bagIndex → pbag</text>
+  <text x="568" y="142" fill="#333" font-size="11">library 以降は予約</text>
+  <text x="20" y="198" font-weight="bold" fill="#222">inst (22 バイト): インストゥルメント。最後のレコードは終端の EOI</text>
+  <rect x="20" y="206" width="100" height="40" fill="#cfe3ff" stroke="#333"/>
+  <text x="70" y="224" text-anchor="middle" fill="#222">name</text>
+  <text x="70" y="239" text-anchor="middle" fill="#666" font-size="10">20 バイト</text>
+  <rect x="120" y="206" width="48" height="40" fill="#fff6cc" stroke="#333"/>
+  <text x="144" y="224" text-anchor="middle" fill="#222" font-size="9">bagIndex</text>
+  <text x="144" y="239" text-anchor="middle" fill="#666" font-size="10">u16</text>
+  <g fill="#666" font-size="10" text-anchor="middle"><text x="20" y="260">0</text><text x="120" y="260">20</text><text x="168" y="260">22</text></g>
+  <text x="184" y="224" fill="#333" font-size="11">bagIndex → ibag</text>
+  <text x="20" y="296" font-weight="bold" fill="#222">pbag / ibag (4 バイト): ゾーン</text>
+  <rect x="20" y="304" width="48" height="40" fill="#fff6cc" stroke="#333"/>
+  <text x="44" y="322" text-anchor="middle" fill="#222" font-size="9">genIndex</text>
+  <text x="44" y="337" text-anchor="middle" fill="#666" font-size="10">u16</text>
+  <rect x="68" y="304" width="48" height="40" fill="#fff6cc" stroke="#333"/>
+  <text x="92" y="322" text-anchor="middle" fill="#222" font-size="9">modIndex</text>
+  <text x="92" y="337" text-anchor="middle" fill="#666" font-size="10">u16</text>
+  <g fill="#666" font-size="10" text-anchor="middle"><text x="20" y="358">0</text><text x="68" y="358">2</text><text x="116" y="358">4</text></g>
+  <text x="132" y="322" fill="#333" font-size="11">genIndex → pgen / igen、modIndex → pmod / imod</text>
+  <text x="20" y="394" font-weight="bold" fill="#222">pgen / igen (4 バイト): ジェネレータ</text>
+  <rect x="20" y="402" width="48" height="40" fill="#fff6cc" stroke="#333"/>
+  <text x="44" y="420" text-anchor="middle" fill="#222">oper</text>
+  <text x="44" y="435" text-anchor="middle" fill="#666" font-size="10">u16</text>
+  <rect x="68" y="402" width="48" height="40" fill="#ffe2e2" stroke="#333"/>
+  <text x="92" y="420" text-anchor="middle" fill="#222">amount</text>
+  <text x="92" y="435" text-anchor="middle" fill="#666" font-size="10">s16 など</text>
+  <g fill="#666" font-size="10" text-anchor="middle"><text x="20" y="456">0</text><text x="68" y="456">2</text><text x="116" y="456">4</text></g>
+  <text x="132" y="416" fill="#333" font-size="11">amount の型は oper で決まる。多くは s16</text>
+  <text x="132" y="432" fill="#333" font-size="11">u16: instrument (41)、sampleID (53)、sampleModes (54)、exclusiveClass (57)</text>
+  <text x="132" y="448" fill="#333" font-size="11">範囲: keyRange (43)、velRange (44) は位置 2 が lo、位置 3 が hi</text>
+  <text x="20" y="504" font-weight="bold" fill="#222">pmod / imod (10 バイト): モジュレータ</text>
+  <rect x="20" y="512" width="48" height="40" fill="#fff6cc" stroke="#333"/>
+  <text x="44" y="530" text-anchor="middle" fill="#222">srcOper</text>
+  <text x="44" y="545" text-anchor="middle" fill="#666" font-size="10">u16</text>
+  <rect x="68" y="512" width="48" height="40" fill="#fff6cc" stroke="#333"/>
+  <text x="92" y="530" text-anchor="middle" fill="#222" font-size="9">destOper</text>
+  <text x="92" y="545" text-anchor="middle" fill="#666" font-size="10">u16</text>
+  <rect x="116" y="512" width="48" height="40" fill="#ffe2e2" stroke="#333"/>
+  <text x="140" y="530" text-anchor="middle" fill="#222">amount</text>
+  <text x="140" y="545" text-anchor="middle" fill="#666" font-size="10">s16</text>
+  <rect x="164" y="512" width="48" height="40" fill="#fff6cc" stroke="#333"/>
+  <text x="188" y="530" text-anchor="middle" fill="#222" font-size="9">amtSrcOper</text>
+  <text x="188" y="545" text-anchor="middle" fill="#666" font-size="10">u16</text>
+  <rect x="212" y="512" width="48" height="40" fill="#fff6cc" stroke="#333"/>
+  <text x="236" y="530" text-anchor="middle" fill="#222" font-size="9">transOper</text>
+  <text x="236" y="545" text-anchor="middle" fill="#666" font-size="10">u16</text>
+  <g fill="#666" font-size="10" text-anchor="middle"><text x="20" y="566">0</text><text x="68" y="566">2</text><text x="116" y="566">4</text><text x="164" y="566">6</text><text x="212" y="566">8</text><text x="260" y="566">10</text></g>
+  <text x="276" y="526" fill="#333" font-size="11">srcOper、amtSrcOper: SFModulator (別図)</text>
+  <text x="276" y="542" fill="#333" font-size="11">destOper: ジェネレータの番号。0x8000 が立てば</text>
+  <text x="276" y="558" fill="#333" font-size="11">別のモジュレータへのリンク。transOper: 0 / 2</text>
+  <text x="20" y="612" font-weight="bold" fill="#222">shdr (46 バイト): サンプルの見出し。最後のレコードは終端の EOS</text>
+  <rect x="20" y="620" width="100" height="40" fill="#cfe3ff" stroke="#333"/>
+  <text x="70" y="638" text-anchor="middle" fill="#222">name</text>
+  <text x="70" y="653" text-anchor="middle" fill="#666" font-size="10">20 バイト</text>
+  <rect x="120" y="620" width="96" height="40" fill="#eadcff" stroke="#333"/>
+  <text x="168" y="638" text-anchor="middle" fill="#222">start</text>
+  <text x="168" y="653" text-anchor="middle" fill="#666" font-size="10">u32</text>
+  <rect x="216" y="620" width="96" height="40" fill="#eadcff" stroke="#333"/>
+  <text x="264" y="638" text-anchor="middle" fill="#222">end</text>
+  <text x="264" y="653" text-anchor="middle" fill="#666" font-size="10">u32</text>
+  <rect x="312" y="620" width="96" height="40" fill="#eadcff" stroke="#333"/>
+  <text x="360" y="638" text-anchor="middle" fill="#222">startLoop</text>
+  <text x="360" y="653" text-anchor="middle" fill="#666" font-size="10">u32</text>
+  <rect x="408" y="620" width="96" height="40" fill="#eadcff" stroke="#333"/>
+  <text x="456" y="638" text-anchor="middle" fill="#222">endLoop</text>
+  <text x="456" y="653" text-anchor="middle" fill="#666" font-size="10">u32</text>
+  <rect x="504" y="620" width="96" height="40" fill="#eadcff" stroke="#333"/>
+  <text x="552" y="638" text-anchor="middle" fill="#222">sampleRate</text>
+  <text x="552" y="653" text-anchor="middle" fill="#666" font-size="10">u32</text>
+  <rect x="600" y="620" width="24" height="40" fill="#d8f5d8" stroke="#333"/>
+  <text x="612" y="638" text-anchor="middle" fill="#222">OP</text>
+  <text x="612" y="653" text-anchor="middle" fill="#666" font-size="10">u8</text>
+  <rect x="624" y="620" width="24" height="40" fill="#d8f5d8" stroke="#333"/>
+  <text x="636" y="638" text-anchor="middle" fill="#222">PC</text>
+  <text x="636" y="653" text-anchor="middle" fill="#666" font-size="10">s8</text>
+  <rect x="648" y="620" width="48" height="40" fill="#fff6cc" stroke="#333"/>
+  <text x="672" y="638" text-anchor="middle" fill="#222" font-size="9">sampleLink</text>
+  <text x="672" y="653" text-anchor="middle" fill="#666" font-size="10">u16</text>
+  <rect x="696" y="620" width="48" height="40" fill="#fff6cc" stroke="#333"/>
+  <text x="720" y="638" text-anchor="middle" fill="#222" font-size="9">sampleType</text>
+  <text x="720" y="653" text-anchor="middle" fill="#666" font-size="10">u16</text>
+  <g fill="#666" font-size="10" text-anchor="middle"><text x="20" y="674">0</text><text x="120" y="674">20</text><text x="216" y="674">24</text><text x="312" y="674">28</text><text x="408" y="674">32</text><text x="504" y="674">36</text><text x="600" y="674">40</text><text x="624" y="674">41</text><text x="648" y="674">42</text><text x="696" y="674">44</text><text x="744" y="674">46</text></g>
+  <text x="20" y="694" fill="#333" font-size="11">OP = originalPitch (元の音程、MIDI のノート番号)、PC = pitchCorrection (音程の補正、セント)</text>
+  <text x="20" y="710" fill="#333" font-size="11">位置 (start〜endLoop) は smpl の先頭からのサンプル番号。end と endLoop の位置のサンプルは含まない</text>
+  <text x="20" y="726" fill="#333" font-size="11">sampleType: 1 モノラル、2 右、4 左、8 リンク (ROM なら 0x8000 を足す)。sampleLink: ステレオの相手の shdr の番号</text>
+</svg>

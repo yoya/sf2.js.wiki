@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 704" width="780" height="704" font-family="sans-serif" font-size="12">
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c33"/></marker></defs>
+  <rect width="780" height="704" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">プリセットからサンプルまでのたどり方 (レコードどうしの参照)</text>
+  <text x="20" y="46" fill="#666" font-size="11">emuaps_8mb.sf2 のプリセット Piano 1 (バンク 0、プログラム 0) の最初のゾーンから、そのサンプルまで。[ ] はチャンクの中の番号</text>
+  <text x="20" y="74" font-weight="bold" fill="#2a5db0">プリセットの層</text>
+  <text x="20" y="101" font-weight="bold" font-family="monospace" fill="#222">phdr</text>
+  <rect x="20" y="108" width="210" height="22" fill="#fff" stroke="#999"/>
+  <text x="26" y="123" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">[0]   Contra Bass  bag 0</text>
+  <rect x="20" y="130" width="210" height="22" fill="#cfe3ff" stroke="#999"/>
+  <text x="26" y="145" font-family="monospace" font-size="11" xml:space="preserve" fill="#222" font-weight="bold">[1]   Piano 1      bag 2</text>
+  <rect x="20" y="152" width="210" height="22" fill="#fff" stroke="#999"/>
+  <text x="26" y="167" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">[2]   Piano 2      bag 5</text>
+  <text x="30" y="189" fill="#888" font-size="11">…</text>
+  <rect x="20" y="196" width="210" height="22" fill="#eeeeee" stroke="#999"/>
+  <text x="26" y="211" font-family="monospace" font-size="11" xml:space="preserve" fill="#777">[136] EOP          bag 276</text>
+  <text x="275" y="101" font-weight="bold" font-family="monospace" fill="#222">pbag</text>
+  <rect x="275" y="108" width="200" height="22" fill="#e8f1ff" stroke="#999"/>
+  <text x="281" y="123" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">[2] gen 1  mod 12</text>
+  <rect x="275" y="130" width="200" height="22" fill="#cfe3ff" stroke="#999"/>
+  <text x="281" y="145" font-family="monospace" font-size="11" xml:space="preserve" fill="#222" font-weight="bold">[3] gen 3  mod 20</text>
+  <rect x="275" y="152" width="200" height="22" fill="#e8f1ff" stroke="#999"/>
+  <text x="281" y="167" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">[4] gen 6  mod 21</text>
+  <rect x="275" y="174" width="200" height="22" fill="#eeeeee" stroke="#999"/>
+  <text x="281" y="189" font-family="monospace" font-size="11" xml:space="preserve" fill="#777">[5] gen 10 mod 22</text>
+  <text x="470" y="123" fill="#2a5db0" font-size="10" text-anchor="end">グローバル</text>
+  <text x="470" y="189" fill="#777" font-size="10" text-anchor="end">次のプリセット</text>
+  <text x="520" y="101" font-weight="bold" font-family="monospace" fill="#222">pgen</text>
+  <rect x="520" y="108" width="240" height="22" fill="#e8f1ff" stroke="#999"/>
+  <text x="526" y="123" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">[1] delayModLFO      7973</text>
+  <rect x="520" y="130" width="240" height="22" fill="#e8f1ff" stroke="#999"/>
+  <text x="526" y="145" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">[2] freqModLFO       -856</text>
+  <rect x="520" y="152" width="240" height="22" fill="#cfe3ff" stroke="#999"/>
+  <text x="526" y="167" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">[3] keyRange         0–89</text>
+  <rect x="520" y="174" width="240" height="22" fill="#cfe3ff" stroke="#999"/>
+  <text x="526" y="189" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">[4] initialFilterFc  -202</text>
+  <rect x="520" y="196" width="240" height="22" fill="#cfe3ff" stroke="#999"/>
+  <text x="526" y="211" font-family="monospace" font-size="11" xml:space="preserve" fill="#222" font-weight="bold">[5] instrument       1</text>
+  <rect x="520" y="218" width="240" height="22" fill="#fff" stroke="#999"/>
+  <text x="526" y="233" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">[6] keyRange         90–108</text>
+  <polyline points="230,141 252,141 252,119 273,119" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <polyline points="475,141 497,141 497,163 518,163" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="275" y="214" fill="#555" font-size="10">phdr[1].bagIndex 2 から</text>
+  <text x="275" y="228" fill="#555" font-size="10">phdr[2].bagIndex 5 の手前まで (pbag[2]〜[4])</text>
+  <text x="520" y="254" fill="#555" font-size="10">pbag[3].genIndex 3 から</text>
+  <text x="520" y="268" fill="#555" font-size="10">pbag[4].genIndex 6 の手前まで</text>
+  <text x="20" y="296" font-weight="bold" fill="#b03030">インストゥルメントの層</text>
+  <polyline points="520,207 506,207 506,274 8,274 8,357 18,357" fill="none" stroke="#c33" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="250" y="269" fill="#c33" font-size="11">instrument の値 1 → inst[1]</text>
+  <text x="20" y="317" font-weight="bold" font-family="monospace" fill="#222">inst</text>
+  <rect x="20" y="324" width="210" height="22" fill="#fff" stroke="#999"/>
+  <text x="26" y="339" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">[0]   Contrabass   bag 0</text>
+  <rect x="20" y="346" width="210" height="22" fill="#ffd6d6" stroke="#999"/>
+  <text x="26" y="361" font-family="monospace" font-size="11" xml:space="preserve" fill="#222" font-weight="bold">[1]   Piano 1      bag 6</text>
+  <rect x="20" y="368" width="210" height="22" fill="#fff" stroke="#999"/>
+  <text x="26" y="383" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">[2]   Piano 2      bag 23</text>
+  <text x="30" y="405" fill="#888" font-size="11">…</text>
+  <rect x="20" y="412" width="210" height="22" fill="#eeeeee" stroke="#999"/>
+  <text x="26" y="427" font-family="monospace" font-size="11" xml:space="preserve" fill="#777">[136] EOI          bag 1820</text>
+  <text x="275" y="317" font-weight="bold" font-family="monospace" fill="#222">ibag</text>
+  <rect x="275" y="324" width="200" height="22" fill="#ffd6d6" stroke="#999"/>
+  <text x="281" y="339" font-family="monospace" font-size="11" xml:space="preserve" fill="#222" font-weight="bold">[6]  gen 108 mod 5</text>
+  <rect x="275" y="346" width="200" height="22" fill="#ffeded" stroke="#999"/>
+  <text x="281" y="361" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">[7]  gen 132 mod 6</text>
+  <text x="285" y="383" fill="#888" font-size="11">…  (このインストゥルメントは 17 ゾーン)</text>
+  <rect x="275" y="390" width="200" height="22" fill="#eeeeee" stroke="#999"/>
+  <text x="281" y="405" font-family="monospace" font-size="11" xml:space="preserve" fill="#777">[23] gen 516 mod 22</text>
+  <text x="520" y="317" font-weight="bold" font-family="monospace" fill="#222">igen</text>
+  <rect x="520" y="324" width="240" height="22" fill="#ffd6d6" stroke="#999"/>
+  <text x="526" y="339" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">[108] keyRange        0–28</text>
+  <rect x="520" y="346" width="240" height="22" fill="#ffd6d6" stroke="#999"/>
+  <text x="526" y="361" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">[109] sustainVolEnv   1000</text>
+  <text x="530" y="383" fill="#888" font-size="11">…  (24 個のジェネレータ)</text>
+  <rect x="520" y="390" width="240" height="22" fill="#ffd6d6" stroke="#999"/>
+  <text x="526" y="405" font-family="monospace" font-size="11" xml:space="preserve" fill="#222" font-weight="bold">[131] sampleID        4</text>
+  <rect x="520" y="412" width="240" height="22" fill="#fff" stroke="#999"/>
+  <text x="526" y="427" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">[132] keyRange        29–34</text>
+  <polyline points="230,357 252,357 252,335 273,335" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <polyline points="475,335 518,335" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="275" y="430" fill="#555" font-size="10">inst[1].bagIndex 6 から</text>
+  <text x="275" y="444" fill="#555" font-size="10">inst[2].bagIndex 23 の手前まで</text>
+  <text x="275" y="458" fill="#555" font-size="10">(ibag[23] は次のインストゥルメントの最初)</text>
+  <text x="520" y="448" fill="#555" font-size="10">ibag[6].genIndex 108 から</text>
+  <text x="520" y="462" fill="#555" font-size="10">ibag[7].genIndex 132 の手前まで</text>
+  <text x="20" y="510" font-weight="bold" fill="#6a3fb0">サンプル</text>
+  <polyline points="520,401 506,401 506,482 8,482 8,549 18,549" fill="none" stroke="#c33" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="250" y="477" fill="#c33" font-size="11">sampleID の値 4 → shdr[4]</text>
+  <text x="20" y="531" font-weight="bold" font-family="monospace" fill="#222">shdr</text>
+  <rect x="20" y="538" width="330" height="22" fill="#eadcff" stroke="#999"/>
+  <text x="26" y="553" font-family="monospace" font-size="11" xml:space="preserve" fill="#222" font-weight="bold">[4] "Piano E0       R"</text>
+  <rect x="20" y="560" width="330" height="22" fill="#eadcff" stroke="#999"/>
+  <text x="26" y="575" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">    start 13977    end 50689</text>
+  <rect x="20" y="582" width="330" height="22" fill="#eadcff" stroke="#999"/>
+  <text x="26" y="597" font-family="monospace" font-size="11" xml:space="preserve" fill="#222">    loop 38953〜50681  44100 Hz  音程 60</text>
+  <text x="400" y="531" font-weight="bold" font-family="monospace" fill="#222">smpl</text><text x="440" y="531" fill="#666" font-size="11">(3,693,962 サンプル。縮尺は正確でない)</text>
+  <rect x="400" y="540" width="360" height="36" fill="#e2f2ff" stroke="#333"/>
+  <rect x="440" y="540" width="120" height="36" fill="#9cc3ff" stroke="#333"/>
+  <rect x="520" y="540" width="38" height="36" fill="#6f9fe8" stroke="#333" stroke-dasharray="3 2"/>
+  <text x="480" y="562" fill="#222" font-size="11" text-anchor="middle">Piano E0</text><text x="539" y="562" fill="#fff" font-size="10" text-anchor="middle">ループ</text>
+  <g fill="#555" font-size="10" text-anchor="middle"><text x="440" y="590">13977</text><text x="520" y="604">38953</text><text x="560" y="590">50681 / 50689</text></g>
+  <polyline points="350,560 438,560" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <g fill="#333" font-size="11">
+    <text x="20" y="634">範囲はどれも「自分の番号」から「次のレコードの番号」の手前まで。最後のプリセット・インストゥルメント・ゾーンの「次」は終端のレコード</text>
+    <text x="20" y="652">最後のジェネレータが instrument / sampleID でない最初のゾーン (ここでは pbag[2]) はグローバルゾーン。pmod / imod も modIndex で同じように取る</text>
+    <text x="20" y="670">ステレオのサンプルは shdr の sampleLink で相手の shdr を指す (このサンプルはモノラル)</text>
+    <text x="20" y="690">sf2.js: sf.findPreset(0, 0).zones[0].instrument.zones[0].sample が shdr[4]。pbag[2] は .globalZone</text>
+  </g>
+</svg>
