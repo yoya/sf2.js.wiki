@@ -38,13 +38,31 @@ viewer/            ブラウザの UI。src/soundfont.js だけを使う
 
 ## soundfont.js
 
-`parseSoundFont(buffer)` は次の順に処理します。
+`parseSoundFont(buffer, { encoding })` は次の順に処理します。
 
 1. `parseRiff()`。form type が `sfbk` でなければ `RiffError`。
 2. `LIST INFO`、`LIST sdta`、`LIST pdta` を探す (順番は問わない)。どれかが無ければ `RiffError`。
 3. INFO を `sf.info` にする。`ifil` と `iver` は `'2.1'` のような `major.minor` の文字列、`isng` `INAM` `irom` `ICRD` `IENG` `IPRD` `ICOP` `ICMT` `ISFT` は最初の NUL までの文字列です。ほかの ID は読みません。
 4. `parseHydra()` → `buildModel()`。
-5. `smpl` と `sm24` のチャンクを覚えておく (PCM は変換しない)。
+5. 重複したチャンク、ifil の有無、smpl の有無、サンプルの範囲とループ位置を確かめ、問題があれば警告を出す。
+6. `smpl` と `sm24` のチャンクを覚えておく (PCM は変換しない)。
+
+同じ ID の LIST やチャンクが 2 つ以上あるときは、最初のものを使い、警告を出します。
+
+### 文字コード
+
+仕様では名前と INFO は ASCII ですが、実際には他の文字コードのファイルもあります。`encoding` は次のどちらかです。
+
+- `'auto'` (既定): ASCII だけならそのまま、UTF-8 として正しければ UTF-8、それ以外は windows-1252 (Latin-1) として読みます。
+- それ以外: `TextDecoder` のラベル (`'shift_jis'`, `'euc-jp'` など)。知らないラベルは `RangeError` です。
+
+Shift_JIS を自動では推測しません。著作権の記号 © (0xA9) のような Latin-1 の 1 バイトが、Shift_JIS の半角カナとしても正しく読めてしまうためです。
+
+### PCM
+
+- `readPcm()` は範囲を smpl の中に切り詰めます。smpl が無ければ空の `Float32Array` を返します。
+- `getSampleData()` は、ROM サンプル (`isRom`) では空のデータを返します。ROM の中身はファイルに無いためです。ループ位置は、返したデータの範囲 (0〜`data.length`) に切り詰めます。
+- sm24 は仕様 (6.1 / 6.2) どおり、ifil が 2.04 以上で、大きさが smpl のサンプル数 (奇数なら +1 の詰め物) と合うときだけ使います。合わなければ警告を出して 16 ビットで読みます。使っているかは `sf.has24bit` で分かります。
 
 ## hydra.js
 
@@ -59,7 +77,7 @@ pdta の 9 チャンクを、`RECORD_LAYOUTS` の表に従って読み、凍結 
 | `inst` | 22 | `name`, `bagIndex` |
 | `shdr` | 46 | `name`, `start`, `end`, `startLoop`, `endLoop`, `sampleRate`, `originalPitch`, `pitchCorrection` (符号付き), `sampleLink`, `sampleType` |
 
-- 名前は 20 バイトのうち最初の NUL の手前までで、末尾の空白を取ります。
+- 名前は 20 バイトのうち最初の NUL の手前までを `encoding` に従って文字にし、末尾の空白を取ります。
 - ジェネレータの `amount` は `decodeGenAmount()` で解釈します。keyRange (43) と velRange (44) は `{lo, hi}` (下位バイトが lo)、instrument (41)、sampleID (53)、sampleModes (54)、exclusiveClass (57) は符号無し、それ以外は符号付きです。
 - 検証して `RiffError` にするもの:
   - 9 チャンクのどれかが無い
@@ -76,16 +94,18 @@ pdta の 9 チャンクを、`RECORD_LAYOUTS` の表に従って読み、凍結 
 
 - ゾーンの `generators` はファイルの順に全部並べます (keyRange、velRange、instrument / sampleID も含む)。
 - keyRange と velRange はゾーンの `keyRange` / `velRange` にも入れます。無ければ `{lo: 0, hi: 127}` です。
+  仕様 8.1.2 では keyRange はゾーンの最初、velRange は最初か keyRange の直後にしか置けません。それ以外の位置にあるものは範囲として使わず、警告を出します (`generators` には残ります)。
 - 最後のジェネレータが終端のジェネレータ (プリセットでは instrument、インストゥルメントでは sampleID) なら、普通のゾーンとして `zones` に入れ、参照先のオブジェクトを `zone.instrument` / `zone.sample` に入れます。
 - 終端のジェネレータが無いゾーンは、最初のゾーンならグローバルゾーン (`globalZone`、仕様 7.3 / 7.7)、2 番目以降なら警告を出して捨てます。
 - 参照先が無い (範囲外の番号) ときは、`null` にして警告を出します。
 
 ### オブジェクト
 
-- サンプルは `shdr` の最後のレコードを除いて作ります。`end` と `endLoop` は仕様どおり含まない位置 (exclusive) です。`sampleType` の right / left / linked (ROM も含む) で `sampleLink` が範囲内なら、`linkedSample` に相手のサンプルを入れます。
+- phdr / inst / shdr の最後のレコードは終端として除きます。名前が EOP / EOI / EOS でなければ警告を出します (それでも除きます)。
+- サンプルの `end` と `endLoop` は仕様どおり含まない位置 (exclusive) です。`sampleType` の 0x8000 が立っていれば `isRom` が `true` です。`sampleType` の right / left / linked (ROM も含む) で `sampleLink` が範囲内なら、`linkedSample` に相手のサンプルを入れます。
 - インストゥルメント → プリセットの順に作り、同じオブジェクトを参照で共有します (`sf.instruments[i]` とゾーンの `instrument` は同じオブジェクト)。
 - 逆向きの参照 `usedBy` (インストゥルメントを使うプリセット、サンプルを使うインストゥルメント) を重複無しで付けます。
-- `sf.presets` はバンク、プログラムの順に並べ替えます。`index` は phdr の中の位置のままです。
+- `sf.presets` はバンク、プログラムの順に並べ替えます (同じ組はファイルの順)。`index` は phdr の中の位置のままです。同じバンクとプログラムのプリセットが複数あれば警告を出します。`findPreset()` は最初のものを返します。
 - モジュレータは、ソースと量のソースを `decodeModSource()` で解読し、行き先の名前 (`destName`) を付けます。行き先の最上位ビットが立っていれば、別のモジュレータへのリンク (`link→mod#N`) です。
 
 ## generators.js
@@ -110,19 +130,19 @@ pdta の 9 チャンクを、`RECORD_LAYOUTS` の表に従って読み、凍結 
 
 - 続けられない問題は `RiffError` (`Error` のサブクラス) を投げます。メッセージに位置や ID が入ります。
 - 続けられる問題は `sf.warnings` (文字列の配列) に入れます。
-  - ゾーンが存在しないインストゥルメント / サンプルを参照している
+  - ゾーンが存在しないインストゥルメント / サンプルを参照している (`null` にする)
   - 2 番目以降のゾーンに終端のジェネレータが無い (そのゾーンは捨てる)
+  - keyRange / velRange の位置が仕様と違う (範囲として使わない)
+  - 終端のレコードの名前が EOP / EOI / EOS でない
+  - 同じバンクとプログラムのプリセットが複数ある
+  - 同じ ID の LIST / チャンクが複数ある (最初のものを使う)
+  - ifil が無い、smpl が無い (サンプルのデータは空になる)
+  - sm24 が使えない (16 ビットで読む)
+  - サンプルの範囲が smpl の外、ループ位置がサンプルの外 (切り詰める)
 
 # 既知の制限
 
 - 読むだけで、.sf2 への書き出しはできない。
 - 音源としての合成はしない。既定値、グローバルゾーン、プリセットのオフセットを合わせたジェネレータの実効値は計算せず、既定のモジュレータ (仕様 8.4) も足さない。
-- keyRange / velRange がゾーンの先頭にあるか (仕様の決まり) は確かめない。
-- INFO と名前の文字列は 1 バイトを 1 文字 (Latin-1) として読む。UTF-8 や Shift_JIS の名前は化ける。
-- 各配列の最後のレコードを終端とみなし、名前 (EOP / EOI / EOS) は確かめない。
-- 同じ ID の LIST やチャンクが 2 つあると、最初のものだけを使う。`findPreset()` も同じバンクとプログラムが複数あれば最初のものを返す。
-- ROM サンプル (`sampleType` の 0x8000) も smpl から読む (ROM の中身は持たないので意味の無い音になる)。
-- サンプルのループ位置が `start`〜`end` の外にあっても確かめない (`getSampleData()` の `loopStart` / `loopEnd` が負や範囲外になる)。
-- sdta に smpl が無いファイルでは、`getSampleData()` / `readPcm()` が TypeError になる。
-- sm24 は smpl のサンプル数以上の大きさがあるときだけ使う。
+- 名前の文字コードは UTF-8 と Latin-1 までしか自動で判定しない。Shift_JIS などは `encoding` で指定する。
 - ビューアの制限は [[ビューア|Viewer]] にあります。

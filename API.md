@@ -9,7 +9,7 @@ export される関数・定数と、オブジェクトのプロパティの一�
 
 | export | 内容 |
 |---|---|
-| `parseSoundFont(buffer)` | `ArrayBuffer` を読み、`SoundFont` を返す。壊れていれば `RiffError` |
+| `parseSoundFont(buffer, options)` | `ArrayBuffer` を読み、`SoundFont` を返す。壊れていれば `RiffError`。`options.encoding` は名前と INFO の文字コード (`'auto'` (既定) か `TextDecoder` のラベル、[[設計|Design]] の「文字コード」) |
 | `SoundFont` | 結果のクラス (下の表) |
 | `RiffError` | 読めないファイルのときに投げる例外 (`Error` のサブクラス、`name` は `'RiffError'`) |
 | `SAMPLE_TYPES` | `sampleType` の値 → 名前 (`1: 'mono'`, `2: 'right'`, `4: 'left'`, `8: 'linked'`, `0x8001: 'ROM mono'` など) |
@@ -20,9 +20,10 @@ export される関数・定数と、オブジェクトのプロパティの一�
 | メソッド | 内容 |
 |---|---|
 | `findPreset(bank, program)` | バンクとプログラムでプリセットを探す。無ければ `null` |
-| `getSampleData(sample)` | `{data, sampleRate, loopStart, loopEnd}`。`data` はサンプル全体の `Float32Array` (-1〜1)、ループ位置はサンプルの先頭からの相対値 |
-| `readPcm(from, to)` | smpl のサンプル番号 `from` から `to` の手前までを `Float32Array` にする (範囲は切り詰める)。sm24 があれば 24 ビット |
-| `sampleCount` (getter) | smpl のサンプル数 |
+| `getSampleData(sample)` | `{data, sampleRate, loopStart, loopEnd}`。`data` はサンプル全体の `Float32Array` (-1〜1)、ループ位置はサンプルの先頭からの相対値で、`0`〜`data.length` に切り詰める。ROM サンプルと smpl の無いファイルでは `data` が空 |
+| `readPcm(from, to)` | smpl のサンプル番号 `from` から `to` の手前までを `Float32Array` にする (範囲は切り詰める)。sm24 が使えれば 24 ビット |
+| `sampleCount` (getter) | smpl のサンプル数 (smpl が無ければ 0) |
+| `has24bit` (getter) | sm24 を使っているか |
 
 | プロパティ | 内容 |
 |---|---|
@@ -93,6 +94,7 @@ export される関数・定数と、オブジェクトのプロパティの一�
 | `pitchCorrection` | 音の高さの補正 (cent、符号付き) |
 | `sampleLink`, `sampleType` | ステレオの相手の番号と、種類の値 |
 | `sampleTypeName` | 種類の名前 (`SAMPLE_TYPES`)。知らない値は `'unknown(N)'` |
+| `isRom` | ROM サンプル (`sampleType` の 0x8000) か。ROM のデータはファイルに無い |
 | `linkedSample` | ステレオの相手の Sample か `null` |
 | `usedBy` | このサンプルを使う Instrument の配列 |
 
@@ -125,6 +127,8 @@ export される関数・定数と、オブジェクトのプロパティの一�
 
 | export | 内容 |
 |---|---|
-| `parseHydra(buffer, pdta)` | pdta の LIST から 9 種類のレコード配列を作って検証する |
+| `parseHydra(buffer, pdta, decode)` | pdta の LIST から 9 種類のレコード配列を作って検証する。`decode` は名前の変換 (省略時は `makeStringDecoder()`) |
+| `makeStringDecoder(encoding = 'auto')` | バイト列 → 文字列の関数を作る ([[設計|Design]] の「文字コード」) |
+| `readString(view, offset, len, decode)` | 最初の NUL までを `decode` で文字列にする |
 | `RECORD_LAYOUTS` | チャンクごとのフィールドの表 |
 | `RECORD_SIZES` | チャンクごとのレコードの大きさ (`phdr: 38` など) |

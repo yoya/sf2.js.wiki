@@ -48,6 +48,14 @@ try {
 []
 ```
 
+## 文字コードを指定する
+
+名前と INFO は、既定では ASCII / UTF-8 / Latin-1 を自動で判定して読みます。日本語の Shift_JIS などで書かれたファイルは指定します。
+
+```js
+const sf = parseSoundFont(buffer, { encoding: 'shift_jis' });
+```
+
 ## INFO を読む
 
 ```js
@@ -184,7 +192,8 @@ console.log(data.length, sampleRate, loopStart, loopEnd);   // 335 44100 316 327
 ```
 
 `data` は -1〜1 の `Float32Array` です。`loopStart` / `loopEnd` はサンプルの先頭からの位置で、`loopEnd` は含みません。
-sm24 チャンクがあれば 24 ビットの精度で変換します。
+sm24 チャンクが使えれば (`sf.has24bit`) 24 ビットの精度で変換します。
+ROM サンプル (`smp.isRom`) や smpl の無いファイルでは `data` が空なので、鳴らす前に `data.length` を確かめます。
 
 Web Audio で鳴らす (ビューアの `viewer/player.js` と同じやり方):
 
