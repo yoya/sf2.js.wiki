@@ -38,12 +38,13 @@ npm には登録していません。リポジトリを取ってきて `src/` �
 
 | ページ | 内容 |
 |---|---|
+| [SoundFont 2 形式](https://github.com/yoya/sf2.js/wiki/Format) | .sf2 ファイルの中身の並び (チャンク、pdta のレコード、プリセットからサンプルまでの参照) を図で説明 |
 | [設計](https://github.com/yoya/sf2.js/wiki/Design) | 層の構成、各層のデータの形、ゾーンの組み立て、エラーと警告、既知の制限 |
 | [利用方](https://github.com/yoya/sf2.js/wiki/Usage) | 読み込み・プリセットからサンプルをたどる・ジェネレータを表示する・PCM を鳴らすコード例 |
 | [機能](https://github.com/yoya/sf2.js/wiki/API) | export される関数・定数と、オブジェクトのプロパティの一覧 |
 | [ビューア](https://github.com/yoya/sf2.js/wiki/Viewer) | `viewer/` の使い方と画面の見方 |
 
-SoundFont 2 の構造そのものの解説は [IO_SoundFont の Wiki (SoundFont 2 形式)](https://github.com/yoya/IO_SoundFont/wiki/Format) にあります。
+SoundFont 2 の構造そのものの解説は [[SoundFont 2 形式|Format]] にあります。PHP 版の解説は [IO_SoundFont の Wiki (SoundFont 2 形式)](https://github.com/yoya/IO_SoundFont/wiki/Format) にあります。
 
 # 関連ライブラリ
 

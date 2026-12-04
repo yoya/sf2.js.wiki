@@ -1,6 +1,7 @@
 ### sf2.js Wiki
 
 - [[ホーム|Home]]
+- [[SoundFont 2 形式|Format]]
 - [[設計|Design]]
 - [[利用方|Usage]]
 - [[機能|API]]
